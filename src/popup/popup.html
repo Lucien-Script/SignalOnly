@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SignalOnly</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon32.png" alt="" width="20" height="20">
+    <h1>SignalOnly</h1>
+    <label class="switch" title="Enable / pause">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section class="sites">
+    <label><input type="checkbox" data-site="x"> X</label>
+    <label><input type="checkbox" data-site="reddit"> Reddit</label>
+    <label><input type="checkbox" data-site="tiktok"> TikTok</label>
+  </section>
+
+  <section class="stats">
+    <div class="big">
+      <div><span id="hidden">0</span><small>hidden today</small></div>
+      <div><span id="kept">0</span><small>shown today</small></div>
+    </div>
+    <div id="perSite" class="muted"></div>
+    <ul id="labels"></ul>
+  </section>
+
+  <div id="status" class="status" hidden></div>
+
+  <footer>
+    <button id="openOptions">Settings</button>
+    <button id="clearCache" class="ghost">Clear cache</button>
+  </footer>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

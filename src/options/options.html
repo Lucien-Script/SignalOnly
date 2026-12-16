@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SignalOnly settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../../icons/icon48.png" alt="" width="32" height="32">
+      <div>
+        <h1>SignalOnly</h1>
+        <p class="muted">Only see posts about what you chose, on X, Reddit and TikTok.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Gemini</h2>
+      <div class="row">
+        <label for="apiKey">API key</label>
+        <div class="inline">
+          <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false">
+          <button id="toggleKey" class="ghost" type="button">Show</button>
+        </div>
+        <p class="hint">Free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Stored locally in this browser only. Post text (not images) is sent to Google for classification.</p>
+      </div>
+      <div class="row">
+        <label for="model">Model</label>
+        <input id="model" type="text" spellcheck="false">
+        <p class="hint">A cheap, fast model is best. Default: gemini-3.5-flash-lite.</p>
+      </div>
+      <div class="inline">
+        <button id="testKey" type="button" class="ghost">Save and test key</button>
+        <span id="testResult" class="muted"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Topics</h2>
+      <div class="grid2">
+        <div class="row">
+          <label for="allowedTopics">Show only posts about <span class="muted">(one per line)</span></label>
+          <textarea id="allowedTopics" rows="11" spellcheck="false"></textarea>
+        </div>
+        <div class="row">
+          <label for="blockedTopics">Never show <span class="muted">(one per line)</span></label>
+          <textarea id="blockedTopics" rows="11" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="row">
+        <label for="strictness">When the AI is unsure</label>
+        <select id="strictness">
+          <option value="strict">Strict: hide it</option>
+          <option value="balanced">Balanced: hide unless plausibly on-topic</option>
+          <option value="lenient">Lenient: keep it (acts more like a blocklist)</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <h2>Display</h2>
+      <div class="grid2">
+        <div class="row">
+          <label for="hideStyle">Hidden posts</label>
+          <select id="hideStyle">
+            <option value="collapse">Collapse to a thin bar with a Show button</option>
+            <option value="remove">Remove completely</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="pendingStyle">While classifying</label>
+          <select id="pendingStyle">
+            <option value="blur">Blur the post</option>
+            <option value="show">Show it normally</option>
+          </select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="tiktokAutoSkip"> TikTok: auto-skip hidden videos in the For You feed</label>
+      <label class="check"><input type="checkbox" id="hideAds"> Hide ads / promoted posts</label>
+      <label class="check"><input type="checkbox" id="hideNoText"> Hide posts with no text at all (media only)</label>
+      <label class="check"><input type="checkbox" id="debug"> Debug: outline decisions (green / red) and log to the console</label>
+    </section>
+
+    <section>
+      <h2>Rules <span class="muted">(applied before the AI, free and instant)</span></h2>
+      <div class="grid2">
+        <div class="row"><label for="blockKeywords">Block keywords / hashtags</label><textarea id="blockKeywords" rows="5" placeholder="#football&#10;premier league&#10;outfit" spellcheck="false"></textarea></div>
+        <div class="row"><label for="allowKeywords">Always allow keywords</label><textarea id="allowKeywords" rows="5" placeholder="arxiv&#10;photonics" spellcheck="false"></textarea></div>
+        <div class="row"><label for="blockAuthors">Block accounts <span class="muted">(handle, no @)</span></label><textarea id="blockAuthors" rows="4" spellcheck="false"></textarea></div>
+        <div class="row"><label for="allowAuthors">Always allow accounts</label><textarea id="allowAuthors" rows="4" placeholder="karpathy" spellcheck="false"></textarea></div>
+        <div class="row"><label for="blockSubreddits">Block subreddits</label><textarea id="blockSubreddits" rows="4" placeholder="soccer&#10;memes" spellcheck="false"></textarea></div>
+        <div class="row"><label for="allowSubreddits">Always allow subreddits</label><textarea id="allowSubreddits" rows="4" placeholder="MachineLearning&#10;Photonics" spellcheck="false"></textarea></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="save" type="button">Save</button>
+      <button id="reset" type="button" class="ghost">Restore defaults</button>
+      <span id="saved" class="muted"></span>
+    </div>
+  </main>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

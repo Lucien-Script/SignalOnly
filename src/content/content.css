@@ -1,0 +1,60 @@
+/* SignalOnly content styles */
+.so-pending {
+  filter: blur(6px) grayscale(0.6) !important;
+  opacity: 0.5 !important;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.so-collapsed > :not(.so-bar) { display: none !important; }
+.so-removed { display: none !important; }
+
+.so-bar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 16px;
+  font: 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #8b98a5;
+  background: rgba(127, 127, 127, 0.07);
+  border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+  cursor: default;
+}
+.so-bar button,
+.so-tt-cover button {
+  font: inherit;
+  color: #3b82f6;
+  background: none;
+  border: 0;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.so-bar button:hover,
+.so-tt-cover button:hover { text-decoration: underline; }
+
+/* TikTok feed: cover the item, keep its size so snap-scroll still works */
+.so-tt-hidden video { visibility: hidden !important; }
+.so-tt-cover {
+  position: absolute !important;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(12, 12, 14, 0.94);
+  color: #cbd5e1;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-radius: 12px;
+  text-align: center;
+}
+.so-tt-cover button {
+  color: #e2e8f0;
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+
+.so-debug-keep { outline: 2px solid #22c55e !important; outline-offset: -2px; }
+.so-debug-hide { outline: 2px solid #ef4444 !important; outline-offset: -2px; }
